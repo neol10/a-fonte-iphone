@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+.vite/
+
+# Local env & editor files
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+
+# Original raw source media kept locally (optimized copies live in public/)
+hero web.mp4
+hero mobile.mp4
+logo.jpg

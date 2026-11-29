@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #080808;
+  --bg-graphite: #191919;
+  --accent-gold: #C9A45C;
+  --accent-champagne: #E8D3A5;
+  --text-primary: #F5F5F7;
+  --accent-wine: #651C30;
+
+  /* Emil Kowalski custom easing tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 1.5px solid var(--accent-champagne);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial buttons — Emil Kowalski tactile press + explicit properties only */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 46px;
+  padding: 0 1.625rem;
+  border-radius: 9999px;
+  background-color: #F5F5F7;
+  color: #080808;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 46px;
+  padding: 0 1.625rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(232, 211, 165, 0.34);
+  background-color: rgba(8, 8, 8, 0.45);
+  color: #F5F5F7;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background-color: transparent;
+  color: #E8D3A5;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-gold-outline:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #E8D3A5;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(232, 211, 165, 0.72);
+    background-color: rgba(25, 25, 25, 0.72);
+    color: #E8D3A5;
+  }
+
+  .btn-gold-outline:hover {
+    background-color: #C9A45C;
+    border-color: #C9A45C;
+    color: #080808;
+  }
+}
+
+/* Seamless 3D logo integration over dark surfaces (eliminates rectangular box) */
+.logo-blend {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, #000 68%, transparent 100%);
+}
+
+/* Gentle scroll-cue arrow motion (compositor-only) */
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-arrow {
+  animation: scrollCueFloat 2.2s var(--ease-in-out) infinite;
+}
+
+/* Subtle editorial image hover zoom (desktop pointer only) */
+.editorial-media {
+  transition: transform 520ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-figure:hover .editorial-media {
+    transform: scale(1.03);
+  }
+}
+
+/* Reduced motion: collapse movement, preserve opacity & legibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-cue-arrow {
+    animation: none;
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-gold-outline:active {
+    transform: none;
+  }
+
+  .editorial-figure:hover .editorial-media {
+    transform: none;
+  }
+}
